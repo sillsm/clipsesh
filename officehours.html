@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; worker-src blob:; img-src data: blob:; font-src blob: data:; connect-src 'self' https://storage.googleapis.com blob: wss://relay.fundstr.me wss://relay.dwadziesciajeden.pl wss://nostrelay.circum.space wss://nostr.hifish.org; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
-<title>Office Hours 6.4 · Documents</title><style>:root{--ink:#172f33;--muted:#546968;--accent:#0f665e;--line:#d5deda;--light:#eff5f1;--paper:#fffefa;--bg:#edf1ee;--serif:Georgia,'Times New Roman',serif;color:var(--ink);font:15px/1.53 system-ui,-apple-system,sans-serif;background:var(--bg);color-scheme:light}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; worker-src blob:; img-src data: blob:; font-src blob: data:; connect-src 'self' http://127.0.0.1:8000/v1/audio/transcriptions https://storage.googleapis.com blob: wss://relay.fundstr.me wss://relay.dwadziesciajeden.pl wss://nostrelay.circum.space wss://nostr.hifish.org; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<title>Office Hours 6.5 · Documents</title><style>:root{--ink:#172f33;--muted:#546968;--accent:#0f665e;--line:#d5deda;--light:#eff5f1;--paper:#fffefa;--bg:#edf1ee;--serif:Georgia,'Times New Roman',serif;color:var(--ink);font:15px/1.53 system-ui,-apple-system,sans-serif;background:var(--bg);color-scheme:light}
 *{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}body.concealed{visibility:hidden}
 [hidden]{display:none!important}.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0)}
 button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer;min-height:39px;background:none;border:1px solid transparent;border-radius:8px;font-size:.885rem;padding:8px 12px;font-weight:580;touch-action:manipulation}
@@ -263,6 +263,9 @@ kbd{font:12px system-ui;color:#5a726c;border:1px solid var(--line);border-radius
 #wr .wrmodes button[aria-pressed=true]{color:#204675;background:#fff;box-shadow:0 1px 5px #25416a29}
 #wr .wrmodes button:nth-child(2)[aria-pressed=true]{background:#73359a;color:white}
 #wr .wrmodes button:last-child[aria-pressed=true]{background:#145a57;color:white}
+#wr .wrchat{background:#e8f1f8;color:#18466a;border:1px solid #cdddea;white-space:nowrap;min-width:60px}
+#wr .wrchat.newchat{background:#174d76;color:white}
+#wr .wrchat[hidden]{display:none}
 #wr .wrdownload{min-height:38px;padding:7px 17px}
 #wr .wrnav{display:none}
 #wr .wrlabel{color:#56667b;font-size:13px;font-weight:600;margin:0 14px 0 7px}
@@ -357,8 +360,30 @@ kbd{font:12px system-ui;color:#5a726c;border:1px solid var(--line);border-radius
 #wr .wrtools .wrstep:disabled{opacity:.42}
 #wr .wrrevert{color:#754050}
 @media(min-width:761px){#wr .wrsticky+.wrcard{margin-top:var(--offset,0px)}}
-@media(max-width:760px){#wr .wrbody:has(textarea){grid-template-rows:minmax(0,1fr) 0}#wr .wrbody:has(textarea) .wrcards{visibility:hidden}}
 #wr .wrnumber{white-space:nowrap;overflow-wrap:normal}
+
+#wr .wrline[contenteditable]{outline:none;cursor:text;caret-color:#1548b6;min-height:1.45em}
+#wr .wrline del[contenteditable=false]{user-select:none;cursor:default}
+#wr .wrline:focus{box-shadow:0 0 0 1px transparent}
+#wr button.wrauthor{display:block;color:#1c6661;font-size:12px;padding:0;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:left;background:none}
+#wr button.wrauthor:hover{text-decoration:underline}
+#wr .wrbar{flex-wrap:wrap}
+#wr .wrtitle{min-width:105px}
+#wr .wrrecap{white-space:nowrap}
+#liveTask,.wrstatus{background:#e8f4ed;color:#135744;padding:7px 10px;border-radius:8px;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#liveTask{margin-bottom:8px}
+#wr .wrreply{padding:9px 0 6px;border-top:1px solid #d5dee6;overflow-wrap:anywhere;font-size:13px;white-space:pre-wrap;line-height:1.42}
+#wr .wrreply small,#wr .wrcomment small{display:block;color:#506277;margin:3px 0}
+#wr .wrreplybtn,#wr .wrform button{padding:4px 7px;font-size:12px;min-height:28px;color:#245099}
+#wr .wrform textarea{width:100%;font-size:14px;min-height:62px;padding:8px}
+#wr .wrcomment{overflow-wrap:anywhere}
+#wr .wrbuttons{flex-wrap:wrap}
+#wr .wrfoot .wrstatus{max-width:48%}
+#wr .wrfoot:has(.wrstatus:not([hidden])) .wrnote{display:none}
+.downloadCard button,.bubble .listen{margin-top:5px}
+.bubble .listen{display:block;font-size:.74rem;min-height:23px}
+#dictate{font-size:.82rem}
+
 
 /* A two-pane desk. File controls float above the document. */
 .mast{display:flex;align-items:center;gap:15px}
@@ -510,7 +535,7 @@ dialog.ohstudio{margin:0;inset:0;max-height:none;max-width:none;width:100%;heigh
 </style></head>
 <body>
 <header class="top">
-<div class="mast"><button id="deskMenu" aria-expanded="false" aria-label="Desk" aria-controls="side" title="Desk · Files and tools"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5V6a2 2 0 0 1 2-2h5l2 2.5h7A2 2 0 0 1 21 9v1M3 18l2.2-7.5h17L20 18a2 2 0 0 1-2 1.5H5A2 2 0 0 1 3 18Z"/></svg></button><div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="6" width="25" height="30" rx="4"/><path d="M11 14h12M11 20h9M11 26h6"/><path d="M30 14l8-5v24l-8-5"/><circle cx="28" cy="31" r="6" fill="#dfaa62" stroke="#142f33"/></svg><div>Office hours<small>DOCUMENT REVIEW   /   06.4</small></div></div>
+<div class="mast"><button id="deskMenu" aria-expanded="false" aria-label="Desk" aria-controls="side" title="Desk · Files and tools"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5V6a2 2 0 0 1 2-2h5l2 2.5h7A2 2 0 0 1 21 9v1M3 18l2.2-7.5h17L20 18a2 2 0 0 1-2 1.5H5A2 2 0 0 1 3 18Z"/></svg></button><div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="6" width="25" height="30" rx="4"/><path d="M11 14h12M11 20h9M11 26h6"/><path d="M30 14l8-5v24l-8-5"/><circle cx="28" cy="31" r="6" fill="#dfaa62" stroke="#142f33"/></svg><div>Office hours<small>DOCUMENT REVIEW   /   06.5</small></div></div>
 </div><div class="session"><span id="status">Local only</span><button id="recap" title="Action items, read receipts and PDF">Recap</button><button id="pair">Start meeting</button><button id="end" title="End review and clear this desk">End</button></div>
 </header>
 <nav class="mobile" aria-label="Workspace"><button id="deskSmall" aria-expanded="false" aria-controls="side"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5V6a2 2 0 0 1 2-2h5l2 2.5h7A2 2 0 0 1 21 9v1M3 18l2.2-7.5h17L20 18a2 2 0 0 1-2 1.5H5A2 2 0 0 1 3 18Z"/></svg> Files <span id="count"></span></button><button data-view="reader" aria-pressed="true">Review</button><button data-view="talk">Chat <span id="unread"></span></button></nav>
@@ -562,9 +587,9 @@ dialog.ohstudio{margin:0;inset:0;max-height:none;max-width:none;width:100%;heigh
 <div id="issueRail" hidden><div class="between"><strong id="issueHeading">Top five</strong><button class="slim" id="issueOpts">Manage</button></div><div id="issueStack" aria-label="Review issues"></div></div>
 <div class="between chatTitle"><strong>Session chat</strong><button class="slim" id="follow" aria-pressed="true">Following</button></div>
 <div class="presence"><span class="dot"></span><span id="person">Local only</span></div>
-<button id="pending" class="border fill" hidden>Open suggestions</button><div id="feed" role="log" aria-live="polite"></div>
+<button id="pending" class="border fill" hidden>Open suggestions</button><div id="liveTask" hidden></div><div id="feed" role="log" aria-live="polite"></div>
 <div class="composer"><button class="quiet fill" id="talkPair">Start meeting</button>
-<form id="sendform" hidden><label class="sr" for="msg">Message the meeting</label><textarea id="msg" rows="2" placeholder="Message the meeting…" maxlength="50000" autocomplete="off"></textarea><div class="between"><small id="meter">Meeting</small><button class="primary" id="send">Send ↑</button></div></form></div>
+<form id="sendform" hidden><label class="sr" for="msg">Message the meeting</label><textarea id="msg" rows="2" placeholder="Message the meeting…" maxlength="50000" autocomplete="off"></textarea><div class="between"><small id="meter">Meeting</small><button type="button" class="slim" id="dictate">Dictate</button><button class="primary" id="send">Send ↑</button></div></form></div>
 </aside></main>
 
 <input type="file" id="input" multiple hidden accept=".pdf,.docx,.eml,.txt,.md">
@@ -975,7 +1000,7 @@ const RELAYS=Object.freeze(['wss://relay.fundstr.me','wss://relay.dwadziesciajed
 const utf=new TextEncoder(),hex=a=>Array.from(a,n=>n.toString(16).padStart(2,'0')).join(''),rnd=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
 const b64=x=>x.toBase64?x.toBase64():btoa(String.fromCharCode(...x)),err=message=>{throw Error(message)};
 const parseInvite=s=>{
- if(typeof s==='string'&&/^OH[1-6][AR]?\./.test(s.trim()))err('Older invitation. Open Office Hours 6.4 and create a fresh invitation.');
+ if(typeof s==='string'&&/^OH[1-6][AR]?\./.test(s.trim()))err('Older invitation. Open Office Hours 6.5 and create a fresh invitation.');
  const m=typeof s==='string'&&/^OH7[AR]\.([0-9]{13})\.([0-9a-f]{48})\.([0-9a-f]{64})$/.exec(s.trim());
  if(!m||Number(m[1])<Date.now()-600000||Number(m[1])>Date.now()+60000)err('Invalid or expired invitation');
  return {slot:s.trim()[3],created:Number(m[1]),secret:m[2],host:m[3]}
@@ -1036,7 +1061,7 @@ function valid(o,asHost){
  if(!asHost&&o.op==='search')return ident(o.key)&&text(o.query,200)&&exactKeys(o,['op','key','query'])
  if(!asHost&&o.op==='fetch')return ident(o.id)&&exactKeys(o,['op','id'])
  if(o.op==='issues')return validIssues(o.items)
- if(o.op==='chat')return text(o.text,50000)
+ if(o.op==='chat')return o.activity===true?text(o.text,145,true):text(o.text,50000)
  if(o.op==='present')return validDoc(o.doc)
  if(o.op==='clear')return true
  if(!ident(o.id)||!num(o.page,1,160)||!num(o.block,0,1500))return false
@@ -1375,7 +1400,7 @@ window.PGVLiveChat=Object.freeze({start});
  }
  async function send(o,{ordered=false}={}){
   if(phase!=='paired'||!check()||!valid(o,host))throw Error('Pair first or check the content');
-  if(['native','offer','nativeReply'].includes(o.op)&&(slot!=='A'))throw Error('Use a 6.4 host and presenter for original files.');
+  if(['native','offer','nativeReply'].includes(o.op)&&(slot!=='A'))throw Error('Use a 6.5 host and presenter for original files.');
   const binary=o.op==='native',bytes=binary?o.bytes:utf.encode(JSON.stringify(o));
   if(!binary&&bytes.length>maxBytes)throw Error('Over the transfer limit. Select a smaller excerpt or a single page.');
   const channel=!ordered&&priority(o)?1:0,lane=lanes[channel],step=packetSize;
@@ -1466,8 +1491,8 @@ function safeMail(o){
  Object.defineProperty(msg,'wordFiles',{value:att.map(a=>({name:a.filename,bytes:a.content}))})
  return msg
 }
-async function docXML(buf){
- // Read only the main OOXML body. Never extract paths, relationships or embedded objects.
+async function docXML(buf,part='word/document.xml',optional=false){
+ // Read a named XML part. Never extract paths, relationships or embedded objects.
  const d=new DataView(buf),b=new Uint8Array(buf),u=p=>d.getUint16(p,true),l=p=>d.getUint32(p,true)
  const bad=()=>{throw Error('This Word file is damaged, protected or outside the supported limits.')}
  let e=b.length-22;while(e>=Math.max(0,b.length-65557)&&l(e)!==0x06054b50)e--
@@ -1475,7 +1500,7 @@ async function docXML(buf){
  for(let p=l(e+16),i=0;i<u(e+10);i++){
   if(l(p)!==0x02014b50)bad()
   const name=localText(b.subarray(p+46,p+46+u(p+28)))
-  if(name==='word/document.xml'){
+  if(name===part){
    let offset=l(p+42);if(l(offset)!==0x04034b50||u(p+8)&1||l(p+24)>8000000)bad()
    const start=offset+30+u(offset+26)+u(offset+28),end=start+l(p+20)
    if(end>buf.byteLength)bad()
@@ -1498,6 +1523,7 @@ async function docXML(buf){
   }
   p+=46+u(p+28)+u(p+30)+u(p+32)
  }
+ if(optional)return null
  bad()
 }
 async function fromWord(buf,name){
@@ -1555,7 +1581,8 @@ async function fromWord(buf,name){
  const word=makeDoc(name,'word',info,[{label:'Body',blocks}])
  // A separate private paragraph index keeps margin notes and tracked table text off the wire.
  const layout=[]
- for(const p of els(body,'p')){
+ const threads=await wordThreads(buf)
+ for(const [xmlIndex,p] of els(body,'p').entries()){
   const spans=para(p,2)
   if(!spans.length||!spans.some(x=>x.raw.trim()||x.type!=='same')) continue
   let node=p,table=false,skip=false
@@ -1564,7 +1591,12 @@ async function fromWord(buf,name){
   if(skip)continue
   const style=els(p,'pStyle')[0]?.getAttribute('w:val')||'',pr=els(p,'rPr')[0]
   const pt=Number(els(p,'sz')[0]?.getAttribute('w:val')||0)
-  layout.push({spans,index:topIndex.get(node),table,head:/^Heading|^Title/i.test(style)||pt>=26&&!!pr&&!!els(pr,'b').length,
+  const comments=[]
+  for(const a of [...els(p,'commentRangeStart'),...els(p,'commentReference')]){
+   const c=threads.get(a.getAttributeNS(a.namespaceURI,'id'))
+   if(c&&!c.attached&&!c.parent){comments.push(c);c.attached=true}
+  }
+  layout.push({spans,comments,xmlIndex,index:topIndex.get(node),table,head:/^Heading|^Title/i.test(style)||pt>=26&&!!pr&&!!els(pr,'b').length,
    center:els(p,'jc')[0]?.getAttribute('w:val')==='center',indent:!!els(p,'numPr').length})
  }
  Object.defineProperty(word,'word',{value:{markup,rev,source:buf,layout}})
@@ -1665,7 +1697,8 @@ function incomingOriginal(r,o,meta) {
    showNative(job,docs.get(o.id),true);return true
   }
   if(bin){finishNative(job,bin,true);return true}
-  job.timer=setTimeout(()=>{if(job===nativeJob){cancelNative();reply('failed')}},300000)
+  deskProgress.set('Receiving original document')
+  job.timer=setTimeout(()=>{if(job===nativeJob){cancelNative();deskProgress.set('');reply('failed')}},300000)
   reply('need')
   return true
  }
@@ -1686,14 +1719,15 @@ function showNative(job,d,hit){
  packets.set(d.id,{op:'present',by:'ai',doc:snap})
  list();redrawIssues()
  if(modalKind==='pair')slot('reviewer')
- cancelNative()
+ cancelNative();deskProgress.set('')
+ if(d.word&&d.id.startsWith('return-'))deskProgress.card(d.word.source,d.title,'Reviewed Word file received')
  reply(hit?'cached':'ready',d.pages.map(p=>p.blocks.length))
  sys((hit?'Reused ':'Received ')+d.title+' · Verified original · Host and presenter only')
  if(focus)deliverFocus({op:'focus',id:d.id,page:1,block:0,note:'',by:'ai'})
  delivery.track({op:hit?'cached':'native',id:d.id},meta)
 }
 async function finishNative(job,data,hit){
- job.running=true
+ job.running=true;deskProgress.set('Verifying and opening original')
  const {offer,con,rev,reply}=job
  const ok=()=>job===nativeJob&&rev===epoch&&links.ai===con&&connected('ai')&&!links.reviewer
  let d
@@ -1709,7 +1743,7 @@ async function finishNative(job,data,hit){
   showNative(job,d,hit)
  }catch{
   if(d?.pdf&&docs.get(d.id)!==d)d.pdf.destroy().catch(()=>{})
-  if(job===nativeJob){cancelNative();reply('failed');sys('Original could not be verified or opened. Ask for a reading copy.')}
+  if(job===nativeJob){cancelNative();deskProgress.set('');reply('failed');sys('Original could not be verified or opened. Ask for a reading copy.')}
  }
 }
 
@@ -2786,6 +2820,7 @@ function receiveFrom(r,raw,meta){
   if(r!=='host')enqueue(r,{op:'notice',by:'host',text:'Suggestion limit reached. Export and start a fresh review.'})
   toast('Suggestion limit reached. Export before starting a fresh review.');return true
  }
+ if(o.op==='chat'&&o.activity===true&&r!=='ai')return false
  if(!applyPacket(o))return false
  // The sender already has its presented document. Other operations are echoed to a reviewer.
  const sent=o.op==='present'?{...packets.get(o.doc.id),quiet:!!o.quiet}:o
@@ -2800,7 +2835,12 @@ function applyPacket(o){
  if(o.op==='minutes'){receiveRecord(o);return true}
  if(o.op==='notice'){sys(o.text);return true}
  if(o.op==='seats'){seats={ai:o.ai,reviewer:o.reviewer};base();return true}
- if(o.op==='chat'){bubble(o.text,o.by);return true}
+ if(o.op==='chat'){
+  if(o.by==='ai'&&o.activity===true){deskProgress.set(o.text.slice(0,145));return true}
+  bubble(o.text,o.by)
+  if(o.by==='ai')deskProgress.wordEvent(o)
+  return true
+ }
  if(o.op==='present'){
   if(deferredDocs.has(o.doc.id))unloadPlaceholder(o.doc.id)
   else if(packets.has(o.doc.id))return !!o.quiet
@@ -3089,7 +3129,20 @@ function recapPDF(data){
  }
  function heading(t){draw(t,left,y,17,3);rule(y+10);y+=18}
  function space(h,title){if(y+h>750){start();heading(title+'   /   continued')}}
- start();heading('Action items')
+ start()
+ if(data.privateActivity?.length){
+  heading('Word review   /   private activity')
+  for(const a of data.privateActivity){
+   const lines=wrap(a.note,490,10)
+   space(44+lines.length*14,'Word review')
+   draw(a.label,left,y+14,11,2,green,490);y+=29
+   for(const line of lines){draw(line,left,y,10,1,ink,490);y+=14}
+   y+=8
+  }
+  if(y+100>750)start()
+  else y+=12
+ }
+ heading('Action items')
  if(!data.tasks.length){draw('No action items have been recorded.',left,y+18,10,1,sub);y+=42}
  data.tasks.forEach((t,index)=>{
   const title=wrap(t.task,394,11.5,2)
@@ -3296,11 +3349,26 @@ function recordCard(a,i){
  }
  return card
 }
+function myActivity(titles){
+ const tags=docIndex()
+ return wordReview.activity().map((d,i)=>{
+  const label=tags.find(t=>t.id===d.id)?.tag||'Word '+(i+1)
+  const n=(v,t)=>v+' '+t+(v===1?'':'s')
+  const items=[n(d.suggestions,'suggestion')+' made',d.pending+' pending']
+  if(d.edits)items.push(n(d.edits,'direct edit'))
+  if(d.accepted)items.push(d.accepted+' accepted')
+  if(d.rejected)items.push(d.rejected+' rejected')
+  if(d.replies)items.push(d.replies+(d.replies===1?' reply':' replies'))
+  const refs=d.paragraphs
+  if(refs.length)items.push('Paragraphs '+refs.slice(0,12).join(', ')+(refs.length>12?' …':''))
+  return {label:label+(titles?'   '+d.title:''),note:(d.suggestions||d.edits||d.accepted||d.rejected||d.replies?'Review in progress':'Opened for review')+'   ·   '+items.join('   ·   ')}
+ })
+}
 function showRecord(){
  if(!host&&!live()){toast('Join a meeting first.');return}
  const stack=el('div',undefined,'recapStack')
  const top=el('section',undefined,'recapExport')
- const pdf=btn('Download PDF',()=>downloadRecord(recordPacket(false,me,withTitles)),'primary')
+ const pdf=btn('Download PDF',()=>downloadRecord({...recordPacket(false,me,withTitles),privateActivity:myActivity(withTitles)}),'primary')
  pdf.id='saveRecap'
  const post=btn('Post PDF in chat',async()=>{
   post.disabled=true
@@ -3316,6 +3384,11 @@ function showRecord(){
   top.append(label,el('small','Chat PDFs use document codes for imported files.'))
  }
  stack.append(top)
+ const mine=myActivity(true)
+ if(mine.length){
+  stack.append(el('h3','Your Word review'),el('small','Activity counts appear in your download only. Opening a file does not confirm you read it.'))
+  for(const x of mine)stack.append(el('b',x.label),el('p',x.note,'hint'))
+ }
  const section=el('div',undefined,'between')
  const add=btn(host?'+ Add action':'+ Propose action',()=>editTask(),'slim')
  add.disabled=ledger.tasks.length>=48;add.id='addAction'
@@ -3638,7 +3711,8 @@ const delivery=(()=>{
    if(sampled)r.layout=round(performance.now()-start)
    if((channels.get(con)?.n||0)<30)enqueue('ai',{op:'notice',by:'host',text:'OH7.view '+JSON.stringify(r)})
   }
-  const msg=o.op==='chat'?$('feed').lastElementChild:null
+  const activity=o.op==='chat'&&o.activity===true
+  const msg=o.op==='chat'?(activity?document.querySelector('.wrstatus')||$('liveTask'):$('feed').lastElementChild):null
   const view=['focus','present','suggest','native','cached'].includes(o.op)
   if(!view&&!msg)return finish('Received')
   if(view&&queued)return finish('Queued while follow paused')
@@ -3648,6 +3722,15 @@ const delivery=(()=>{
   function check(){
    if(done)return
    if(document.hidden||$('modal').open)return finish('View obscured')
+   if(activity)return finish(!o.text?'Activity cleared':visible(msg)?'Activity in view':'Activity outside view',true)
+   if(wordReview.panel){
+    if(msg)return finish('Chat behind Word review')
+    if(!view||wordReview.panel.doc.id!==(o.doc?.id||o.id))return finish('Word review open')
+    const visibleWord=document.querySelector('#wr[open] .wrpaper')
+    if(!visible(visibleWord))return finish('Word layout unconfirmed')
+    r.mode='Word review';r.spot=false
+    return finish('Word review in view',true)
+   }
    if(msg)return finish(visible(msg)?'Chat in view':'Chat outside view',true)
    if(token!==paintId||active!==(o.doc?.id||o.id))return finish('View changed')
    const sheets=$('sheets'),p=(o.page||1)-1
@@ -3667,29 +3750,404 @@ const delivery=(()=>{
  return {track,clear,show}
 })()
 
+// Read and write only the body parts we support. Retain all other ZIP entries.
+const wx={
+ w:'http://schemas.openxmlformats.org/wordprocessingml/2006/main',
+ w14:'http://schemas.microsoft.com/office/word/2010/wordml',
+ w15:'http://schemas.microsoft.com/office/word/2012/wordml'
+}
+const xp=(node,name)=>Array.from(node.getElementsByTagNameNS('*',name))
+const wa=(node,name,p='w')=>node?.getAttributeNS(wx[p],name)||''
+function wordParse(s){
+ const x=new DOMParser().parseFromString(s,'application/xml')
+ if(xp(x,'parsererror').length)throw Error('Unreadable Word XML.')
+ return x
+}
+async function wordThreads(buf){
+ const out=new Map(),parts=await docXML(buf,'word/comments.xml',true)
+ if(!parts)return out
+ const more=await docXML(buf,'word/commentsExtended.xml',true)
+ const parents=new Map(),pids=new Map()
+ if(more)for(const e of xp(wordParse(more),'commentEx'))parents.set(wa(e,'paraId','w15'),wa(e,'paraIdParent','w15'))
+ for(const e of xp(wordParse(parts),'comment')){
+  const pid=wa(xp(e,'p').at(-1),'paraId','w14')
+  const row={id:wa(e,'id'),by:wa(e,'author'),date:wa(e,'date'),text:xp(e,'p').map(p=>xp(p,'t').map(t=>t.textContent).join('')).join('\n'),children:[]}
+  if(pid)pids.set(pid,row)
+  out.set(row.id,row)
+ }
+ for(const [pid,c] of pids){
+  let key=parents.get(pid)
+  const seen=new Set([pid])
+  while(key&&parents.get(key)&&!seen.has(key)){seen.add(key);key=parents.get(key)}
+  if(key&&!seen.has(key)&&pids.has(key)){c.parent=pids.get(key).id;pids.get(key).children.push(c)}
+ }
+ return out
+}
+function originalEntries(buf){
+ const d=new DataView(buf),b=new Uint8Array(buf),u=p=>d.getUint16(p,true),l=p=>d.getUint32(p,true)
+ const bad=()=>{throw Error('Unsupported or ambiguous Word package. Keep the original open.')}
+ let e=b.length-22
+ while(e>=Math.max(0,b.length-65557)&&l(e)!==0x06054b50)e--
+ if(e<0||l(e)!==0x06054b50||e+22+u(e+20)!==b.length||u(e+10)>3000||u(e+4)||u(e+6))bad()
+ const map=new Map(),seen=new Set()
+ let start=l(e+16),p=start
+ for(let i=0;i<u(e+10);i++){
+  if(l(p)!==0x02014b50||u(p+8)&1)bad()
+  const name=localText(b.subarray(p+46,p+46+u(p+28))),off=l(p+42)
+  if(seen.has(name.toLowerCase())||name.startsWith('/')||name.includes('\\')||name.split('/').includes('..')||/^_xmlsignatures\//i.test(name))bad()
+  seen.add(name.toLowerCase())
+  if(l(off)!==0x04034b50||localText(b.subarray(off+30,off+30+u(off+26)))!==name)bad()
+  let end=off+30+u(off+26)+u(off+28)+l(p+20)
+  if(u(p+8)&8)end+=l(end)===0x08074b50?16:12
+  const next=p+46+u(p+28)+u(p+30)+u(p+32)
+  if(end>start||next>e)bad()
+  map.set(name,{data:b.subarray(off,end),header:b.slice(p,next)})
+  p=next
+ }
+ if(p!==e)bad()
+ return map
+}
+async function wordRepack(src,parts){
+ const entries=originalEntries(src)
+ for(const [key,value] of originalEntries(await storedZip(parts).arrayBuffer()))entries.set(key,value)
+ const files=[],directory=[]
+ let pos=0,bytes=0
+ for(const {data,header} of entries.values()){
+  new DataView(header.buffer).setUint32(42,pos,true)
+  files.push(data);directory.push(header)
+  pos+=data.length;bytes+=header.length
+ }
+ const end=new DataView(new ArrayBuffer(22))
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.size,true);end.setUint16(10,entries.size,true);end.setUint32(12,bytes,true);end.setUint32(16,pos,true)
+ return new Blob([...files,...directory,end.buffer],{type:wordType}).arrayBuffer()
+}
+async function writeWord(d,st){
+ const src=d.word.source,main='word/document.xml',comments='word/comments.xml',ext='word/commentsExtended.xml',ct='[Content_Types].xml',rels='word/_rels/document.xml.rels'
+ const xml=wordParse(await docXML(src)),body=xp(xml,'body')[0],ps=xp(body,'p'),parts={}
+ const serialize=x=>new XMLSerializer().serializeToString(x)
+ function attr(e,name,v,pre='w'){e.setAttributeNS(wx[pre],pre+':'+name,String(v))}
+ function add(parent,name,props={},pre='w'){
+  const e=parent.ownerDocument.createElementNS(wx[pre],pre+':'+name)
+  for(const [k,v] of Object.entries(props))attr(e,k,v,pre)
+  parent.append(e);return e
+ }
+ function run(parent,value,del=false,style=null){
+  const r=add(parent,'r')
+  if(style)r.append(style.cloneNode(true))
+  value.split('\n').forEach((line,j)=>{
+   if(j)add(r,'br')
+   const t=add(r,del?'delText':'t')
+   t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');t.textContent=line
+  })
+ }
+ if(body.namespaceURI!==wx.w)throw Error('This Word format requires manual review.')
+ let id=0
+ for(const e of xp(body,'*'))id=Math.max(id,Number(wa(e,'id'))||0)
+ const touched=new Set(st.steps.map(x=>x.i))
+ for(const i of touched){
+  const layout=st.layout[i],p=ps[layout.xmlIndex],old=xp(p,'r'),spans=layout.spans
+  const unsupported=()=>{throw Error('Paragraph '+(i+1)+' contains protected formatting or anchors. Undo edits to that paragraph or use Word.')}
+  if(!p||old.length!==spans.length||[...p.children].some(c=>!['pPr','r','ins','del','proofErr'].includes(c.localName))||
+    old.some(r=>[...r.children].some(c=>!['rPr','t','delText','tab','br'].includes(c.localName)))||
+    ['ins','del'].some(t=>xp(p,t).some(e=>[...e.children].some(x=>x.localName!=='r'))))unsupported()
+  const pr=[...p.children].find(x=>x.localName==='pPr')
+  p.replaceChildren(...(pr?[pr]:[]))
+  const style=k=>xp(old[Math.max(0,Math.min(old.length-1,k))],'rPr')[0]
+  for(const x of st.rows[i]){
+   if(x.fragments){
+    for(const f of x.fragments){
+     if(spans[f.k]?.raw===f.text)p.append(old[f.k].cloneNode(true))
+     else run(p,f.text,false,style(f.k))
+    }
+   }else if(x.old===undefined)run(p,x.text,false,style(x.k??0))
+   else if(!x.local&&x.indices){
+    let prev=null
+    for(const k of x.indices){
+     const mark=old[k].parentElement
+     if(!mark||!['ins','del'].includes(mark.localName))unsupported()
+     if(mark!==prev)p.append(mark.cloneNode(false))
+     prev=mark;p.lastElementChild.append(old[k].cloneNode(true))
+    }
+   }else{
+    for(const [tag,value] of [['del',x.old],['ins',x.text]])if(value){
+     const mark=add(p,tag,{id:++id,author:x.by,date:x.date})
+     run(mark,value,tag==='del',style(x.k??0))
+    }
+   }
+  }
+ }
+ if(st.replies.length){
+  const readPart=async(path,name,ns)=>wordParse(await docXML(src,path,true)||'<'+name+' xmlns="'+ns+'"/>')
+  const cs=await readPart(comments,'w:comments xmlns:w="'+wx.w+'"',wx.w)
+  const ex=await readPart(ext,'w15:commentsEx xmlns:w15="'+wx.w15+'"',wx.w15)
+  const types=wordParse(await docXML(src,ct)),links=await readPart(rels,'Relationships','http://schemas.openxmlformats.org/package/2006/relationships')
+  function part(path,type,kind){
+   const dest=path.split('/').pop()
+   if(!xp(types,'Override').some(t=>t.getAttribute('PartName')==='/'+path)){
+    const o=types.createElementNS(types.documentElement.namespaceURI,'Override')
+    o.setAttribute('PartName','/'+path);o.setAttribute('ContentType','application/vnd.openxmlformats-officedocument.wordprocessingml.'+type+'+xml')
+    types.documentElement.append(o)
+   }
+   const existing=xp(links,'Relationship').find(t=>t.getAttribute('Type')===kind)
+   if(existing){if(![dest,'/'+path].includes(existing.getAttribute('Target')))throw Error('Unsupported comment relationship.');return}
+   const r=links.createElementNS(links.documentElement.namespaceURI,'Relationship')
+   r.setAttribute('Id','rOH'+crypto.randomUUID().replaceAll('-',''));r.setAttribute('Type',kind);r.setAttribute('Target',dest);links.documentElement.append(r)
+  }
+  part(comments,'comments','http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments')
+  part(ext,'commentsExtended','http://schemas.microsoft.com/office/2011/relationships/commentsExtended')
+  const threadMap=new Map(),roots=new Map(),used=new Set()
+  let cid=0
+  for(const e of xp(cs,'comment')){
+   cid=Math.max(cid,1+Number(wa(e,'id')))
+   const last=xp(e,'p').at(-1);if(!last)continue
+   const pid=wa(last,'paraId','w14')
+   if(pid)used.add(pid)
+   roots.set(wa(e,'id'),last)
+  }
+  const ensure=(p,parent)=>{
+   let pid=wa(p,'paraId','w14')
+   if(!pid){
+    do{pid=(crypto.getRandomValues(new Uint32Array(1))[0]&0x7fffffff).toString(16).padStart(8,'0').toUpperCase()}while(used.has(pid))
+    attr(p,'paraId',pid,'w14');used.add(pid)
+   }
+   if(!xp(ex,'commentEx').some(c=>wa(c,'paraId','w15')===pid)){
+    const attrs={paraId:pid,done:'0'}
+    if(parent)attrs.paraIdParent=parent
+    add(ex.documentElement,'commentEx',attrs,'w15')
+   }
+   return pid
+  }
+  for(const reply of st.replies){
+   const p=ps[st.layout[reply.i].xmlIndex]
+   let parent=threadMap.get(reply.key)
+   if(reply.commentId!==undefined){
+    const original=roots.get(reply.commentId)
+    if(!original)throw Error('Could not locate the original comment.')
+    parent=ensure(original)
+   }
+   const key=cid++,c=add(cs.documentElement,'comment',{id:key,author:reply.by,date:reply.date})
+   const cp=add(c,'p')
+   run(cp,(parent?'':'On the suggested change “'+reply.quote+'”\n')+reply.text)
+   const pid=ensure(cp,parent)
+   if(!parent){
+    threadMap.set(reply.key,pid)
+    const start=add(p,'commentRangeStart',{id:key})
+    const first=[...p.children].find(x=>x.localName!=='pPr')
+    p.insertBefore(start,first)
+    add(p,'commentRangeEnd',{id:key})
+    add(add(p,'r'),'commentReference',{id:key})
+   }
+  }
+  parts[comments]=serialize(cs);parts[ext]=serialize(ex);parts[ct]=serialize(types);parts[rels]=serialize(links)
+ }
+ parts[main]=serialize(xml)
+ const result=await wordRepack(src,parts)
+ const reopened=await fromWord(result,'Verified.docx')
+ for(const i of touched){
+  const p=reopened.word.layout.find(p=>p.xmlIndex===st.layout[i].xmlIndex)
+  const expected=st.rows[i].map(x=>x.text).join('')
+  if((p?.spans.filter(x=>x.type!=='del').map(x=>x.raw).join('')||'')!==expected)throw Error('Word verification failed at paragraph '+(i+1)+'.')
+ }
+ if(st.replies.length){
+  const threads=await wordThreads(result)
+  for(const a of st.replies)if(![...threads.values()].some(t=>t.by===a.by&&t.date===a.date&&t.text.endsWith(a.text)))throw Error('Could not verify the replies.')
+ }
+ return result
+}
+
+// Public activity consists of declared tasks, observed events and elapsed time.
+const deskProgress=(()=>{
+ let task='',since=0,timer,abortVoice=()=>{},generation=0,reading=null
+ const pending=new Map()
+ function tick(){
+  if(task&&(!live()||(host&&!connected('ai')))){clearInterval(timer);task=''}
+  const elapsed=Math.floor((performance.now()-since)/1000)
+  if(elapsed>300){clearInterval(timer);task=''}
+  const info=!task?'':elapsed>90?'Waiting for an update · '+elapsed+' s':task+' · '+elapsed+' s'
+  for(const node of document.querySelectorAll('#liveTask,.wrstatus')){node.hidden=!info;node.textContent=info}
+ }
+ function set(label){
+  clearInterval(timer);since=performance.now();task=label;tick()
+  if(task)timer=setInterval(tick,4000)
+ }
+ function reset(){
+  generation++;set('');abortVoice()
+  if(reading)window.speechSynthesis?.cancel()
+  reading=null;pending.clear()
+ }
+ function listenButton(b,t){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return
+  const read=btn('Read aloud',()=>{
+   if(reading){speechSynthesis.cancel();reading.textContent='Read aloud';if(reading===read){reading=null;return}}
+   const voices=speechSynthesis.getVoices().filter(v=>v.localService)
+   if(!voices.length)return toast('No on-device voice available. Check system speech settings.')
+   const u=new SpeechSynthesisUtterance(t)
+   u.voice=voices.find(v=>v.lang===navigator.language)||voices.find(v=>v.lang.startsWith('en'))||voices[0]
+   u.onend=u.onerror=()=>{if(reading===read){reading=null;read.textContent='Read aloud'}}
+   read.textContent='Stop audio';reading=read;speechSynthesis.speak(u)
+  },'slim listen')
+  b.append(read)
+ }
+ function dictate(){
+  abortVoice()
+  const status=el('small','Choose an input. Review the draft before sending.')
+  status.setAttribute('role','status')
+  const browser=window.SpeechRecognition||window.webkitSpeechRecognition
+  let rec=null,mic=null,media=null,active=true
+  const ctl=new AbortController()
+  function release(){mic?.getTracks().forEach(t=>t.stop());mic=null}
+  const cleanup=()=>{
+   if(!active)return
+   active=false;ctl.abort();release()
+   if(media?.state==='recording')media.stop()
+   if(rec)try{rec.abort()}catch{}
+   observer.disconnect();abortVoice=()=>{}
+  }
+  const observer=new MutationObserver(()=>{if(!status.isConnected||!$('modal').open)cleanup()})
+  abortVoice=cleanup
+  const close=()=>{cleanup();hide();$('msg').focus()}
+  function insert(value){
+   if(!active||!status.isConnected||!$('modal').open)return
+   const input=$('msg'),v=value.trim()
+   if(!v){status.textContent='No speech detected. Close and try again.';return}
+   input.value=(input.value+(input.value?' ':'')+v).slice(0,50000)
+   input.dispatchEvent(new Event('input',{bubbles:true}));close()
+  }
+  const done=btn('Finish dictation',()=>{done.disabled=true;status.textContent='Transcribing…';if(rec)rec.stop();if(media?.state==='recording')media.stop()},'border fill')
+  done.hidden=true
+  const lock=()=>{whisper.disabled=speech.disabled=system.disabled=true;status.textContent='Requesting microphone…'}
+  const system=btn('Focus message for Wispr Flow or system dictation',close)
+  const speech=btn('Start browser dictation',()=>{
+   lock()
+   try{
+    rec=new browser();rec.lang=navigator.language;rec.interimResults=false;rec.continuous=false
+    rec.onstart=()=>{status.textContent='Listening…';done.hidden=false}
+    rec.onresult=e=>insert(Array.from(e.results).map(r=>r[0].transcript).join(' '))
+    rec.onerror=e=>{status.textContent='Dictation stopped. '+e.error;done.hidden=true}
+    rec.onend=()=>{if(active&&!done.hidden){done.hidden=true;status.textContent='No transcript. Close and try again.'}}
+    rec.start()
+   }catch{status.textContent='Browser dictation unavailable. Try system dictation.'}
+  },'border fill')
+  speech.disabled=!browser
+  const whisper=btn('Record for local Whisper',async()=>{
+   lock()
+   try{
+    mic=await navigator.mediaDevices.getUserMedia({audio:true})
+    if(!active){release();return}
+    const chunks=[]
+    media=new MediaRecorder(mic)
+    media.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+    media.onerror=()=>{release();status.textContent='Audio capture failed.'}
+    media.onstop=async()=>{
+     release()
+     if(!active)return
+     done.hidden=true;status.textContent='Transcribing on this device…'
+     try{
+      const data=new FormData(),kind=media.mimeType||'audio/webm'
+      data.append('file',new Blob(chunks,{type:kind}),kind.includes('mp4')?'speech.mp4':'speech.webm')
+      data.append('model','whisper-1')
+      const r=await fetch('http://127.0.0.1:8000/v1/audio/transcriptions',{method:'POST',body:data,signal:ctl.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
+      if(!r.ok)throw Error()
+      insert((await r.json()).text)
+     }catch{if(active)status.textContent='Could not reach local Whisper. Check port 8000, microphone and browser permissions.'}
+    }
+    media.start();status.textContent='Recording · up to 60 seconds';done.hidden=false
+    setTimeout(()=>{if(active&&media.state==='recording')media.stop()},60000)
+   }catch{release();status.textContent='Microphone unavailable. Check your browser settings.'}
+  },'border fill')
+  whisper.disabled=!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder
+  modal('voice','Dictate a message',status,done,system,para('Use your installed shortcut in the message field.'),speech,para('Your browser may send audio to its speech provider.'),whisper,para('Requires a trusted local transcription server on 127.0.0.1 port 8000. Only use this with a server you control.'),btn('Cancel',close,'quiet fill'))
+  observer.observe($('modal'),{attributes:true,childList:true,subtree:true})
+ }
+ function card(bytes,title,label){
+  const tile=el('div',undefined,'bubble downloadCard')
+  tile.append(el('b',label),el('div',title),btn('Download Word',()=>saveCopy(bytes,wordType,title),'border'))
+  $('feed').append(tile);tail();wordReview.panel?.alert()
+ }
+ function wordEvent(o){
+  if(o.wordAck&&pending.has(o.wordAck)){
+   const fn=pending.get(o.wordAck);pending.delete(o.wordAck);fn()
+  }
+  if(typeof o.wordRequestPrompt==='string'){
+   const d=docs.get(o.wordRequestPrompt)
+   if(!d?.word)return
+   const target=$('feed').lastElementChild
+   target.append(btn('Open private Word copy',()=>wordReview.open(d),'border'))
+  }
+ }
+ async function download(d,build,info){
+  const gen=generation
+  const name=d.title.replace(/\.docx$/i,'')+' - review.docx'
+  const paired=host?connected('ai'):seats.ai&&live()
+  let key='',acked=false
+  if(paired&&confirm('Request a Word download in meeting chat? Everyone sees the request. Your private wording, replies and filename stay here. Cancel to download privately instead.')){
+   key=crypto.randomUUID()
+   pending.set(key,()=>{acked=true;info('Request acknowledged. Preparing your Word copy…')})
+   if(!await transmit({op:'chat',text:'Please prepare my reviewed Word download.',wordRequest:key})){pending.delete(key);key=''}
+  }
+  let bytes
+  try{bytes=await build()}catch(e){if(key)pending.delete(key);throw e}
+  if(gen!==generation)return
+  if(key){
+   card(bytes,name,'Verified Word copy · Only you')
+   if(!acked){
+    pending.set(key,()=>info('Your request was acknowledged. Your download is also in Chat.'))
+    setTimeout(()=>pending.delete(key),30000)
+   }
+  }
+  saveCopy(bytes,wordType,name)
+  info(key?'Verified copy ready. Download again from Chat.':'Verified Word copy prepared on this device.')
+ }
+ return {reset,tick,set,listenButton,dictate,download,card,wordEvent}
+})()
+
 // Private revision workspace. None of these entries join the shared doc packet.
 const wordReview=(()=>{
+ let panel=null,archive=new Map(),alias=''
+ const identity=()=>alias.trim()||names[me]||'Reviewer'
+ function activity(){
+  const out=[]
+  for(const [doc,st] of archive){
+   if(!docs.has(doc.id))continue
+   const total=kind=>st.steps.filter(s=>s.kind===kind).length
+   const paragraphs=[...new Set([...st.steps,...st.replies].map(s=>s.i+1))]
+   const pending=st.rows.reduce((n,row)=>n+row.filter(x=>x.local).length,0)
+   out.push({id:doc.id,title:doc.title,paragraphs,suggestions:total('suggested'),pending,edits:total('edited'),accepted:total('accepted'),rejected:total('rejected'),replies:st.replies.length})
+  }
+  return out
+ }
  let sessions=new WeakMap(),dispose=()=>{}
  const changed=x=>x.old!==undefined,plain=text=>({text})
  const clean=row=>row.map(x=>x.text).join('')
  function units(spans){
   const u=[]
-  for(const s of spans){
+  for(const [k,s] of spans.entries()){
    let last=u.at(-1)
    if(s.type==='same'){
-    if(last&&!changed(last))last.text+=s.raw
-    else u.push(plain(s.raw))
+    if(!last||changed(last)){last={text:'',fragments:[]};u.push(last)}
+    last.text+=s.raw;last.fragments.push({k,text:s.raw})
     continue
    }
    if(!last||!changed(last)||last.by!==s.author||last.date!==s.date){
-    last={old:'',text:'',by:s.author,date:s.date};u.push(last)
+    last={old:'',text:'',by:s.author,date:s.date,k,indices:[]};u.push(last)
    }
+   last.indices.push(k)
    last[s.type==='del'?'old':'text']+=s.raw
   }
   return u
  }
  // Apply one contiguous replacement to the proposed wording. Never split another
  // author's tracked change. Rejecting a suggestion restores the exact former runs.
+ function portion(span,lo,hi){
+  let n=0,fragments=[]
+  if(!span.fragments)return {text:span.text.slice(lo,hi),k:span.k}
+  for(const f of span.fragments){
+   const text=f.text.slice(Math.max(0,lo-n),Math.max(0,hi-n))
+   if(text)fragments.push({text,k:f.k})
+   n+=f.text.length
+  }
+  return {text:span.text.slice(lo,hi),fragments}
+ }
  function revise(row,next,suggest){
   let before=clean(row),lo=0,tail=0
   if(before===next)return row
@@ -3710,38 +4168,29 @@ const wordReview=(()=>{
    if(b<=lo)left.push(span)
    else if(k>=hi)right.push(span)
    else{
-    if(k<lo)left.push(plain(span.text.slice(0,lo-k)))
-    prev.push(changed(span)?span:plain(span.text.slice(Math.max(0,lo-k),hi-k)))
-    if(b>hi)right.push(plain(span.text.slice(hi-k)))
+    if(k<lo)left.push(portion(span,0,lo-k))
+    prev.push(changed(span)?span:portion(span,Math.max(0,lo-k),hi-k))
+    if(b>hi)right.push(portion(span,hi-k,span.text.length))
    }
    k=b
   }
   const text=next.slice(lo,next.length-(before.length-hi))
-  const middle=suggest?[{text,old:before.slice(lo,hi),by:'You',local:true,date:new Date().toISOString(),prev}]:text?[plain(text)]:[]
+  const style=prev[0]?.fragments?.[0]?.k??prev[0]?.k??left.at(-1)?.fragments?.at(-1)?.k??right[0]?.fragments?.[0]?.k??0
+  const middle=suggest?[{text,k:style,old:before.slice(lo,hi),by:'You',local:true,date:new Date().toISOString(),prev}]:text?[{text,k:style}]:[]
   return [...left,...middle,...right]
  }
- function output(d,st){
-  const esc=s=>s.toWellFormed().replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\uFFFE\uFFFF]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-  const runs=(t,tag='t',h=false)=>t.split(/\r?\n/).map(x=>'<w:r>'+(h?'<w:rPr><w:b/><w:sz w:val="26"/></w:rPr>':'')+'<w:'+tag+' xml:space="preserve">'+esc(x)+'</w:'+tag+'></w:r>').join('<w:r><w:br/></w:r>')
-  let id=0
-  const mark=(tag,v,x)=>v?'<w:'+tag+' w:id="'+(++id)+'" w:author="'+esc(x.by||'Unknown')+'"'+(x.date?' w:date="'+esc(x.date)+'"':'')+'>'+runs(v,tag==='del'?'delText':'t')+'</w:'+tag+'>':''
-  const out=st.rows.map((row,i)=>'<w:p>'+row.map(x=>changed(x)?mark('del',x.old,x)+mark('ins',x.text,x):runs(x.text,'t',st.layout[i].head)).join('')+'</w:p>').join('')
-  const base='http://schemas.openxmlformats.org/'
-  saveCopy(storedZip({
-   '[Content_Types].xml':'<Types xmlns="'+base+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
-   '_rels/.rels':'<Relationships xmlns="'+base+'package/2006/relationships"><Relationship Id="rId1" Type="'+base+'officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
-   'word/document.xml':'<w:document xmlns:w="'+base+'wordprocessingml/2006/main"><w:body>'+out+'<w:sectPr/></w:body></w:document>'}),wordType,d.title.replace(/\.docx$/i,'')+' - review.docx')
- }
  function open(d){
+  if(panel||!d.word?.layout?.length)return
   hide();holdForReading()
   const root=el('dialog');root.id='wr';root.setAttribute('aria-label','Private Word review');document.body.append(root)
   let st=sessions.get(d)
   if(!st){
    const layout=d.word.layout
    if(!layout?.length){root.remove();toast('Open the original DOCX to see tracked changes.');return}
-   st={layout,rows:layout.map(p=>units(p.spans)),history:[],i:0,tab:'Review',restored:[],scroll:0}
+   st={layout,rows:layout.map(p=>units(p.spans)),history:[],redo:[],steps:[],replies:[],drafts:new Map(),i:0,tab:privateOriginals.has(d.id)?'Suggest':'Review',restored:[],scroll:0}
    sessions.set(d,st)
   }
+  archive.set(d,st)
   const div=c=>el('div',undefined,c),b=(txt,fn,c='')=>btn(txt,fn,c)
   const bar=div('wrbar'),tools=div('wrtools'),body=div('wrbody'),rail=div('wrrail'),scroll=div('wrscroll'),paper=div('wrpaper'),cards=div('wrcards'),foot=div('wrfoot'),msg=el('span'),count=el('span','','wrcount'),filters=el('select'),undo=b('↶ Undo',back),title=div('wrtitle'),modes=div('wrmodes'),switcher=el('select'),zoom=el('select')
   let view='Markup',points=[],nodes=[],edit=null,sel=null,frame=0,chosenIssue=-1,ignoreScroll=-1
@@ -3751,29 +4200,45 @@ const wordReview=(()=>{
   const hideIndex=()=>{rail.classList.remove('show');nav.setAttribute('aria-expanded','false')}
   root.addEventListener('pointerdown',e=>{if(!rail.contains(e.target)&&!nav.contains(e.target))hideIndex()})
   const modesMap=['Review','Suggest','Edit']
-  function close(){
+  function close(chat=false){
    if(busy())return
    if(st.rows.length&&current()===d&&st.layout[st.i].index!==undefined){
     block=st.layout[st.i].index;page=0;mode='Changes';phrase='';render()
    }
    dispose()
+   if(chat===true){pane('talk');$('msg').focus({preventScroll:true})}
   }
-  dispose=()=>{st.scroll=scroll.scrollTop;cancelAnimationFrame(frame);root.oncancel=root.onkeydown=null;compactIndex.removeEventListener('change',index);if(root.open)root.close();root.remove();dispose=()=>{}}
+  const toChat=b('Chat',()=>close(true),'wrchat')
+  toChat.hidden=!live()
+  let missed=0
+  panel={doc:d,alert(){if(!toChat.hidden){missed++;toChat.textContent='Chat · '+(missed>99?'99+':missed);toChat.classList.add('newchat')}}}
+  dispose=()=>{panel=null;st.scroll=scroll.scrollTop;cancelAnimationFrame(frame);root.oncancel=root.onkeydown=null;compactIndex.removeEventListener('change',index);if(root.open)root.close();root.remove();dispose=()=>{}}
   function busy(){
    if(!edit)return false
    msg.textContent='Save or cancel the open paragraph first.';edit.field.focus();return true
   }
   function hint(){
-   msg.textContent=st.tab==='Review'?'Select a change to review it. Click a paragraph to see its revisions.':st.tab==='Suggest'?'Click a paragraph to propose wording. Revisions stay open for review.':'Click a paragraph to change your working copy directly. Undo is available.'
+   msg.textContent=st.tab==='Review'?'Select a change to review it. Click a paragraph to see its revisions.':st.tab==='Suggest'?'Type in the document to suggest a change. Your suggestions stay in this tab.':'Type in the document to edit your working copy. Changes stay in this tab.'
   }
-  const save=b('Download Word',()=>{if(busy())return
-   if(confirm('Download a new DOCX with the current wording and pending revisions? This reading copy flattens table cells into paragraphs and omits original layout, numbering, graphics, comments, notes and headers. An overlapping proposal exports against the preceding proposed text. The original stays unchanged.'))output(d,st)
+  const save=b('Download Word',async()=>{
+   if(busy()||save.disabled)return
+   group=null
+   const snapshot={rows:structuredClone(st.rows),steps:[...st.steps],layout:st.layout,replies:[...st.replies]}
+   save.disabled=true
+   msg.textContent='Preparing Word copy…'
+   try{
+    await deskProgress.download(d,()=>writeWord(d,snapshot),value=>{msg.textContent=value})
+   }catch(e){msg.textContent='Download paused. '+e.message}
+   finally{save.disabled=false}
   },'primary wrdownload')
-  title.append(el('strong',d.title),el('small','Private working copy  ·  In this tab only'))
-  bar.append(b('← Desk',close,'wrback'),title,modes,save)
+  const recap=b('Recap',()=>{if(!busy())showRecord()},'border wrrecap')
+  const who=b('',()=>{const v=prompt('Your display name for new suggestions and replies',identity());if(v?.trim()){alias=v.trim().slice(0,65);who.textContent='Reviewing as '+identity()}},'wrauthor')
+  who.textContent='Reviewing as '+identity()
+  title.append(el('strong',d.title),who)
+  bar.append(b('← Desk',close,'wrback'),title,modes,toChat,recap,save)
   const tabs=modesMap.map(t=>b(t,()=>{
    if(busy())return
-   st.tab=t;if(t!=='Review')view=switcher.value='Markup'
+   group=null;st.tab=t;if(t!=='Review')view=switcher.value='Markup'
    paint(true);hint()
   }))
   modes.append(...tabs)
@@ -3795,7 +4260,8 @@ const wordReview=(()=>{
   prev.setAttribute('aria-label','Previous change');next.setAttribute('aria-label','Next change')
   const label=el('span','Word review','wrlabel')
   tools.append(nav,label,switcher,zoom,undo,b('Compare versions',()=>{if(!busy())studio.compare(d)},'border'),b('Edit copy',()=>{if(!busy())studio.write(d)},'border'),el('div',undefined,'wrspace'),filters,prev,count,next)
-  foot.append(msg,el('span','Body text only  ·  Tables flattened  ·  Download before End','wrnote'))
+  const task=el('span',undefined,'wrstatus');task.hidden=true
+  foot.append(msg,task,el('span','Private copy  ·  Download before End','wrnote'))
   msg.setAttribute('role','status')
   const under=div('wrunder');under.append(paper);scroll.append(under)
   const margin=div('wrmargin'),issues=div('wrissues')
@@ -3803,47 +4269,135 @@ const wordReview=(()=>{
   root.oncancel=e=>{e.preventDefault();if(rail.classList.contains('show'))hideIndex();else if(edit)cancelEdit();else close()}
   root.onkeydown=e=>{
    e.stopPropagation()
-   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!edit){e.preventDefault();back()}
+   if(e.target.tagName==='TEXTAREA')return
+   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!edit){e.preventDefault();back(e.shiftKey===true)}
+   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='y'&&!edit){e.preventDefault();back(true)}
    if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&edit){e.preventDefault();edit.apply.click()}
   }
-  root.showModal()
-  function remember(i,row){
-   st.history.push({i,prior:st.rows[i]});if(st.history.length>100)st.history.shift()
-   st.rows[i]=row;sel=null;st.i=i;paint(true)
+  root.showModal();deskProgress.tick()
+  let group=null
+  function remember(i,row,kind='edited',caret=null,continues=false){
+   const last=st.history.at(-1),prior=st.rows[i]
+   if(!continues||!last||last.i!==i){
+    const step={i,kind,at:Date.now()}
+    st.history.push({i,prior,step});st.steps.push(step)
+    if(st.history.length>100)st.history.shift()
+   }
+   st.redo.length=0
+   st.rows[i]=row
+   sel=row.find(x=>x.local&&!prior.includes(x))
+   st.i=i;paint(true)
+   if(caret!==null)place(i,caret)
   }
-  function back(){
+  function back(redo=false){
    if(busy())return
-   const last=st.history.pop();if(!last)return
-   st.rows[last.i]=last.prior;st.i=last.i;sel=null;paint(true);go(st.i);hint()
+   group=null
+   const from=redo===true?st.redo:st.history,to=redo===true?st.history:st.redo
+   const last=from.pop();if(!last)return
+   if(redo===true)st.steps.push(last.step);else st.steps.pop()
+   const i=last.i
+   to.push({i,prior:st.rows[i],step:last.step})
+   st.rows[i]=last.prior;st.i=i;sel=null;paint(true);go(st.i);hint()
+   if(st.tab!=='Review')place(i,Math.min(clean(st.rows[i]).length,last.caret||0))
+  }
+  function caretOf(field){
+   const s=getSelection()
+   if(!s?.rangeCount||!field.contains(s.focusNode))return clean(st.rows[st.i]).length
+   const r=document.createRange();r.selectNodeContents(field);r.setEnd(s.focusNode,s.focusOffset)
+   return contents(r.cloneContents()).length
+  }
+  function contents(node){
+   const copy=node.cloneNode(true)
+   for(const del of copy.querySelectorAll('del'))del.remove()
+   if(copy.innerHTML==='<br>')return ''
+   for(const br of copy.querySelectorAll('br'))br.replaceWith('\n')
+   return copy.textContent.replace(/\u00a0/g,' ')
+  }
+  function place(i,offset){
+   const field=nodes[i]?.querySelector('.wrline')
+   if(!field)return
+   field.focus({preventScroll:true})
+   const walk=document.createTreeWalker(field,NodeFilter.SHOW_TEXT)
+   let n,at=0,last=null
+   while(n=walk.nextNode()){
+    if(n.parentElement.closest('del'))continue
+    last=n
+    if(offset<=at+n.length){getSelection().collapse(n,Math.max(0,offset-at));return}
+    at+=n.length
+   }
+   if(last)getSelection().collapse(last,last.length)
+   else getSelection().collapse(field,field.childNodes.length)
+  }
+  function bind(field,i){
+   let before=0,composing=false
+   field.setAttribute('contenteditable','plaintext-only')
+   field.setAttribute('role','textbox')
+   field.setAttribute('aria-multiline','true')
+   field.setAttribute('aria-label','Paragraph '+(i+1)+' · '+st.tab)
+   field.onfocus=()=>{st.i=i;focusAt(i,null,false)}
+   field.onpointerdown=()=>{group=null}
+   field.ondrop=e=>e.preventDefault()
+   field.oncompositionstart=()=>{before=caretOf(field);composing=true;group=null}
+   field.oncompositionend=()=>{composing=false;update('composition')}
+
+   field.onbeforeinput=e=>{
+    if(composing)return
+    before=caretOf(field)
+    if(e.inputType==='historyUndo'||e.inputType==='historyRedo'){e.preventDefault();back(e.inputType==='historyRedo');return}
+    if(e.inputType==='insertParagraph'||e.inputType==='insertLineBreak'){
+     e.preventDefault();insert('\n')
+    }
+   }
+   function insert(value){
+    const sel=getSelection()
+    if(!sel.rangeCount||!field.contains(sel.anchorNode)||!field.contains(sel.focusNode))return
+    const r=sel.getRangeAt(0)
+    before=caretOf(field);r.deleteContents()
+    const n=document.createTextNode(value);r.insertNode(n);sel.collapse(n,value.length)
+    update('paste')
+   }
+   field.onpaste=e=>{e.preventDefault();insert(e.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n'))}
+   field.oninput=e=>{if(!composing&&!e.isComposing)update(e.inputType)}
+   field.onkeydown=e=>{
+    if(composing)return
+    if(e.key==='Escape'){e.preventDefault();field.blur();group=null;return}
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))group=null
+    if((e.key==='ArrowDown'||e.key==='ArrowRight')&&getSelection().isCollapsed&&caretOf(field)===clean(st.rows[i]).length&&nodes[i+1]){e.preventDefault();place(i+1,0);nodes[i+1].scrollIntoView({block:'nearest'})}
+    if((e.key==='ArrowUp'||e.key==='ArrowLeft')&&getSelection().isCollapsed&&caretOf(field)===0&&i){e.preventDefault();place(i-1,clean(st.rows[i-1]).length);nodes[i-1].scrollIntoView({block:'nearest'})}
+   }
+
+   function update(kind){
+    if(!field.isConnected)return
+    const next=contents(field),at=caretOf(field),suggest=st.tab==='Suggest'
+    const merge=group&&group.i===i&&group.end===before&&group.mode===st.tab&&Date.now()-group.t<2200&&
+     ((kind==='insertText'&&group.kind==='insertText')||(kind===group.kind&&/^delete/.test(kind)))
+    const prior=merge?group.prior:st.rows[i]
+    if(next.length>40000){paint(true);place(i,before);msg.textContent='Use a shorter paragraph.';return}
+    const row=revise(prior,next,suggest)
+    const overlaps=prior.filter(x=>changed(x)&&!x.local&&!row.includes(x)).length
+    if(overlaps&&!merge&&!confirm((suggest?'This proposal replaces ':'This direct edit resolves ')+overlaps+' overlapping change(s). '+(suggest?'Rejecting your proposal restores them.':'You can undo this edit.')+' Continue?')){
+     paint(true);place(i,before);group=null;return
+    }
+    const atTime=new Date().toISOString()
+    for(const x of row)if(x.local&&!prior.includes(x)){x.by=identity();x.date=atTime}
+    if(row===prior&&merge){back();return}
+    if(row===prior){paint(true);place(i,at);return}
+    group={i,prior,end:at,mode:st.tab,kind,t:Date.now()}
+    filters.value=''
+    remember(i,row,suggest?'suggested':'edited',at,merge)
+    if(!merge)st.history.at(-1).caret=before
+    msg.textContent=suggest?'Suggestion saved in this tab.':'Edit saved in this tab.'
+   }
   }
   function decide(p,yes){
+   group=null
    if(busy())return
    const a=st.rows[p.i],at=a.indexOf(p.x)
    if(at<0)return
    const v=yes?p.x.text:p.x.old
-   const r=!yes&&p.x.prev?p.x.prev:v?[plain(v)]:[]
-   remember(p.i,[...a.slice(0,at),...r,...a.slice(at+1)])
+   const r=!yes&&p.x.prev?p.x.prev:v?[{text:v,k:p.x.k}]:[]
+   remember(p.i,[...a.slice(0,at),...r,...a.slice(at+1)],yes?'accepted':'rejected')
    msg.textContent=(yes?'Accepted':'Rejected')+' in your working copy. Undo restores the previous wording.'
-  }
-  function cancelEdit(){const i=edit.i;edit=null;paint(true);nodes[i].focus({preventScroll:true});hint()}
-  function startEdit(i){
-   if(busy())return
-   focusAt(i,null);hideIndex()
-   const source=clean(st.rows[i]),field=el('textarea'),controls=div('wrcontrols'),suggest=st.tab==='Suggest'
-   field.setAttribute('aria-label',suggest?'Proposed wording':'Edit wording');field.value=source;field.spellcheck=true
-   field.rows=Math.min(13,Math.max(3,Math.ceil(source.length/65)+1))
-   const apply=b(suggest?'Save suggestion':'Apply edit',()=>{
-    if(source===field.value){cancelEdit();return}
-    const row=revise(st.rows[i],field.value,suggest)
-    const overlaps=st.rows[i].filter(x=>changed(x)&&!row.includes(x)).length
-    if(overlaps&&!confirm((suggest?'This proposal replaces ':'This direct edit resolves ')+overlaps+' overlapping change(s) using the clean wording. '+(suggest?'Rejecting the new proposal restores the old changes.':'You can undo this edit.')+' Continue?'))return
-    edit=null;sel=row.find(x=>x.local&&!st.rows[i].includes(x));const proposed=sel;if(proposed)filters.value=''
-    remember(i,row);if(proposed)focusAt(i,proposed)
-    msg.textContent=suggest?'Suggestion saved locally. Accept or reject it in the margin.':'Working copy updated. The source is unchanged.'
-   },'primary')
-   controls.append(b('Cancel',cancelEdit,'border'),apply)
-   edit={i,field,apply};nodes[i].append(field,controls)
-   field.focus();controls.scrollIntoView({block:'nearest'});msg.textContent='Start with the clean wording. ⌘ / Ctrl + Enter saves. Esc cancels.'
   }
   function issueData(){
    const data=[]
@@ -3917,6 +4471,36 @@ const wordReview=(()=>{
    if(!points.length)idx.append(el('small','No pending changes.'))
   }
   compactIndex.addEventListener('change',index)
+  function thread(wrap,i,x,comment=false){
+   const key=comment?'c:'+x.id:(x.noteKey??=crypto.randomUUID())
+   function note(a){
+    const row=div('wrreply')
+    const stamp=Date.parse(a.date)
+    row.append(el('strong',a.by||'Reviewer'),el('small',Number.isFinite(stamp)?new Date(stamp).toLocaleString():''),el('div',a.text))
+    wrap.append(row)
+   }
+   if(comment){note(x);for(const r of x.children)note(r)}
+   for(const a of st.replies)if(a.key===key)note(a)
+   const reply=b('Reply',()=>{
+    group=null;reply.hidden=true
+    const form=div('wrform'),input=el('textarea')
+    input.setAttribute('aria-label','Reply to '+(x.by||'reviewer'))
+    input.placeholder='Reply as '+identity();input.rows=2;input.maxLength=4000
+    input.value=st.drafts.get(key)||''
+    input.oninput=()=>st.drafts.set(key,input.value)
+    const close=()=>{form.remove();reply.hidden=false;st.drafts.delete(key)}
+    const submit=b('Save reply',()=>{
+     const text=input.value.trim()
+     if(!text)return input.focus()
+     const a={i,key,text,date:new Date().toISOString(),by:identity()}
+     if(comment)a.commentId=x.id
+     else a.quote=(x.text||x.old).slice(0,160)
+     st.replies.push(a);close();note(a);wrap.append(reply);msg.textContent='Reply saved in this tab. Download Word to keep it.'
+    },'border')
+    form.append(input,submit,b('Cancel',close,'quiet'));wrap.append(form);input.focus()
+   },'wrreplybtn')
+   wrap.append(reply)
+  }
   function card(p){
    const {i,x}=p,wrap=div('wrcard'),who=div('wrwho'),by=x.by||'Unattributed',bio=div('wrbio')
    const stamp=Date.parse(x.date),when=Number.isFinite(stamp)?new Date(stamp).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):''
@@ -3932,12 +4516,12 @@ const wordReview=(()=>{
    jump.append(who,quote)
    const actions=div('wrbuttons')
    actions.append(b('✓ Accept',()=>decide(p,true),'wryes'),b('× Reject',()=>decide(p,false),'wrno'))
-   wrap.append(jump,actions);p.card=wrap
+   wrap.append(jump,actions);thread(wrap,i,x);p.card=wrap
    return wrap
   }
   function mark(x){
    const wrap=el('span',undefined,'wrmark')
-   if(x.old)wrap.append(el('del',x.old))
+   if(x.old){const del=el('del',x.old);del.contentEditable='false';wrap.append(del)}
    if(x.text)wrap.append(el('ins',x.text))
    return wrap
   }
@@ -3958,18 +4542,32 @@ const wordReview=(()=>{
     const node=div('wrpara'+(style.head?' wrhead':'')+(style.center?' wrcenter':'')+(style.indent?' wrindent':'')+(style.table?' wrcell':''))
     node.dataset.i=i;node.dataset.source=(style.index??-1)+1;node.tabIndex=0;node.setAttribute('role','group');node.setAttribute('aria-label','Paragraph '+(i+1))
     node.append(el('span',String(i+1),'wrnumber'))
+    const line=el('div',undefined,'wrline')
+    node.append(line)
     const spans=original?units(style.spans):row
     for(const x of spans){
-     if(!changed(x)||original){node.append(original&&changed(x)?x.old:x.text);continue}
+     if(!changed(x)||original){line.append(original&&changed(x)?x.old:x.text);continue}
      const inline=all?mark(x):el('span',x.text,'wrclean')
      if(!filter||filter===(x.by||'Unattributed')){
       const p={i,x,inline};points.push(p);side.append(card(p))
-      inline.onclick=e=>{e.stopPropagation();if(st.tab==='Review')go(i,x,false);else startEdit(i)}
+      inline.onclick=e=>{if(st.tab==='Review'){e.stopPropagation();go(i,x,false)}}
      }else inline.classList.add('wrmuted')
-     node.append(inline)
+     line.append(inline)
     }
-    node.onclick=event=>{if(event.target.closest('button,textarea')||edit?.i===i||busy())return;if(st.tab!=='Review')startEdit(i);else go(i,points.find(p=>p.i===i)?.x,false)}
+    if(st.tab!=='Review'){node.tabIndex=-1;bind(line,i)}
+    node.onclick=e=>{if(st.tab==='Review')go(i,points.find(p=>p.i===i)?.x,false);else if(!line.contains(e.target))line.focus()}
     node.onkeydown=e=>{if(e.target===node&&e.key==='Enter'){e.preventDefault();node.click()}}
+    if(!original){
+     for(const c of style.comments||[]){
+      const wrap=div('wrcard wrcomment')
+      wrap.append(b('Comment  ·  ¶'+(i+1),()=>go(i),'wrjump'))
+      thread(wrap,i,c,true);side.append(wrap)
+     }
+     for(const a of st.replies.filter(a=>a.i===i&&a.quote&&!row.some(x=>x.noteKey===a.key))){
+      const wrap=div('wrcard wrcomment')
+      wrap.append(b('Earlier suggestion  ·  ¶'+(i+1),()=>go(i),'wrjump'),el('strong',a.by),el('small',new Date(a.date).toLocaleString()),el('div',a.text));side.append(wrap)
+     }
+    }
     fragment.append(node);nodes.push(node)
    })
    paper.append(fragment)
@@ -4043,7 +4641,7 @@ const wordReview=(()=>{
   else if(st.scroll){scroll.scrollTop=st.scroll;focusAt(st.i)}
   else if(points.length)go(points[0].i,points[0].x,false)
  }
- return {open,text(d){const st=sessions.get(d);return st?st.rows.map(clean).join('\n'):null},clear(){dispose();sessions=new WeakMap()}}
+ return {open,activity,get panel(){return panel},text(d){const st=sessions.get(d);return st?st.rows.map(clean).join('\n'):null},clear(){dispose();archive.clear();alias='';sessions=new WeakMap()}}
 })()
 
 // Private browser workspace. Only Add to Desk creates a shareable plain-text snapshot.
@@ -4599,17 +5197,23 @@ function bubble(t,by){
  const own=by===me
  const b=el('div',undefined,'bubble'+(own?' own':'')),s=el('small','')
  b.append(el('b',own?'You · '+names[by]:names[by]),document.createTextNode(t),s);$('feed').append(b);tail()
+ if(by==='ai'){
+  deskProgress.set('')
+  deskProgress.listenButton(b,t)
+ }else if(own&&live()&&(host?connected('ai'):seats.ai))deskProgress.set('Waiting for presenter')
+ if(!own)wordReview.panel?.alert()
  if(!own&&compact()&&$('app').dataset.pane!=='talk')$('unread').textContent=' · '+(++unread)
 }
 async function chat(txt){
  if(!live()||!txt.trim()||txt.length>50000){toast('Connect first and keep messages under 50,000 characters.');return}
  if(!await transmit({op:'chat',text:txt}))toast('Delivery not confirmed.')
 }
+$('dictate').onclick=deskProgress.dictate
 $('sendform').onsubmit=e=>{e.preventDefault();let t=$('msg').value.trim();if(t&&live()){$('msg').value='';chat(t)}}
 $('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!compact()){e.preventDefault();$('sendform').requestSubmit()}}
 function resetDesk(reason){
  closeDesk(false);studio.clear()
- wordReview.clear()
+ deskProgress.reset();wordReview.clear()
  delivery.clear()
  resetNative();clearDirect();disposePages();resetReview();resetRecord();clearDirectory();resetBench();epoch++;paintId++;hide();clearTimeout(timer);$('toast').hidden=true;$('toast').textContent='';$('msg').value='';$('input').value=''
  for(const d of docs.values())d.pdf?.destroy().catch(()=>{})
@@ -4708,7 +5312,7 @@ function slot(r){
 function invites(){
 
  const rows=['reviewer','ai'].map(r=>{const b=el('div',undefined,'slot');b.id='slot-'+r;return b})
- modal('pair','Meeting invitations',para('Use version 6.4 on both ends. Keep this tab open and send invitations privately. This test reports delivery timing and display status to the AI presenter. See Delivery timing to opt out. New guests receive shared copies, suggestions, actions and read confirmations. Shared chat and presenter cues can be logged. Tell guests before sharing.'),...rows,el('p','Use your usual call for audio. External relays carry encrypted traffic and see connection metadata. Invitations last 10 minutes.','hint'))
+ modal('pair','Meeting invitations',para('Use version 6.5 on both ends. Keep this tab open and send invitations privately. This test reports delivery timing and display status to the AI presenter. See Delivery timing to opt out. New guests receive shared copies, suggestions, actions and read confirmations. Shared chat and presenter cues can be logged. Tell guests before sharing.'),...rows,el('p','Use your usual call for audio. External relays carry encrypted traffic and see connection metadata. Invitations last 10 minutes.','hint'))
  slot('ai');slot('reviewer')
 }
 function joinDialog(){
@@ -4760,10 +5364,12 @@ function applyCue(o){
  if(compact()&&$('app').dataset.pane==='talk'&&$('msg').value.trim())sys('A passage is ready in Review.')
  else pane('reader')
  render();base()
+ if(host&&o.by==='ai'&&privateOriginals.has(o.id)&&current()?.word&&!other&&!o.mode&&!o.trail&&
+    !$('msg').value.trim()&&!document.querySelector('dialog[open]'))wordReview.open(current())
 }
 $('hold').onclick=$('follow').onclick=()=>{
  following=!following
- if(following&&(queued||lastFocus)){const x=queued||lastFocus;queued=null;applyCue(x)}
+ if(following&&(queued||lastFocus)){const x=queued||lastFocus,resume=!queued&&current()?.id===x.id;queued=null;applyCue(resume?{...x,trail:true}:x)}
  base()
 }
 function markWords(b,src){
@@ -4804,6 +5410,7 @@ function openDoc(id){
  if((active||lastFocus)&&active!==id)holdForReading();resetMarks()
  active=id;page=0;other='';block=-1;note='';spot=false;mode=current().pdf||current().pages[0].image?'Page':current().reviewCase&&current().word?'Changes':'Text'
  pane('reader');render()
+ if(host&&privateOriginals.has(id)&&current()?.word&&!document.querySelector('dialog[open]'))wordReview.open(current())
 }
 function add(d){
  if(docs.size>=100)throw Error('Close a document first. The desk holds 100.')
